@@ -3,85 +3,40 @@
    1. STUDIO CONTACT — EMAIL / INSTAGRAM
    ========================================================= */
 
-// Studio email: fill in once confirmed with the owner.
 const EMAIL = "";
-
-// Find the HTML element with the ID "mail".
-// Set its destination depending on whether an email exists.
 document.getElementById("mail").href = EMAIL
   ? "mailto:" + EMAIL
   : "https://www.instagram.com/lunique_studio_s/";
 
-/* Explanation:
-   If EMAIL contains an address, clicking the link opens
-   the user's default email application.
+// This means:
+// - If an email address is provided, open the email application.
+// - If the email is empty, redirect to Instagram.
 
-   If EMAIL is empty, clicking the link redirects to Instagram.
-
-   ? : is called the ternary operator.
-   It works like a shortened if/else statement. */
 
 
 /* =========================================================
    2. INTERACTIVE WORDMARK — CURSOR-RESPONSIVE SHADOW
    ========================================================= */
-
-// Find the element responsible for displaying the studio logo.
 const wm = document.querySelector(".wordmark");
 
-// Listen for pointer movement anywhere on the page.
 addEventListener("pointermove", e => {
+    wm.style.setProperty(
+        "--dx",
+        ((e.clientX / innerWidth - .5) * .4) + "em");
 
-  // Calculate horizontal cursor position relative to the centre
-  // of the screen, then convert the result into an em value.
-  wm.style.setProperty(
-    "--dx",
-    ((e.clientX / innerWidth - .5) * .4) + "em"
-  );
+    wm.style.setProperty(
+        "--dy",
+        ((e.clientY / innerHeight - .5) * .4) + "em");
 
-  // Calculate vertical cursor position relative to the centre
-  // of the screen, then convert the result into an em value.
-  wm.style.setProperty(
-    "--dy",
-    ((e.clientY / innerHeight - .5) * .4) + "em"
-  );
+    });
 
-});
 
-/* Explanation:
-   clientX = horizontal cursor position.
-   clientY = vertical cursor position.
-
-   innerWidth = browser viewport width.
-   innerHeight = browser viewport height.
-
-   The calculations produce small positive or negative values
-   depending on where the cursor is located.
-
-   setProperty() updates CSS custom properties dynamically.
-
-   The CSS can then use --dx and --dy to move the logo shadow.
-
-   This requires your .wordmark CSS to reference those variables. */
 
 
 /* =========================================================
    3. PORTFOLIO DATA — COLLECTION DEFINITIONS
    ========================================================= */
 
-/* ONE entry per collection.
-
-   title   = Name displayed beneath the collection cover.
-   cat     = Category used by the gallery filter.
-   tall    = true for a taller gallery cover.
-   text    = Description displayed inside the image viewer.
-   images  = Paths to all images belonging to the collection.
-
-   IMPORTANT:
-   The FIRST image in each images array becomes the cover image.
-
-   To add another image to an existing collection,
-   simply add its file path to the images array. */
 
 const COLLECTIONS = [
 
@@ -90,7 +45,14 @@ const COLLECTIONS = [
     cat: "posters",
     tall: true,
     text: "The studio’s opening series.",
-    images: ["images/Begin/1.jpg"]
+    images: ["images/Begin/1.jpg",
+        "images/Begin/2.jpg",
+        "images/Begin/3.jpg",
+        "images/Begin/4.jpg",
+        "images/Begin/35.jpg",
+        "images/Begin/6.jpg",
+        "images/Begin/7.jpg"
+    ]
   },
 
   {
@@ -105,14 +67,32 @@ const COLLECTIONS = [
     cat: "posters",
     tall: true,
     text: "",
-    images: ["images/rollyme/1.png"]
+    images: ["images/rollyme/1.png",
+        "images/rollyme/2.png",
+        "images/rollyme/3.png",
+        "images/rollyme/4.png",
+        "images/rollyme/5.png",
+        "images/rollyme/6.png",
+        "images/rollyme/7.png",
+        "images/rollyme/9.png",
+        "images/rollyme/11.png",
+        "images/rollyme/111.png",
+        "images/rollyme/1111.png",
+        "images/rollyme/11111.png",
+        "images/rollyme/111111.png",
+        "images/rollyme/1111111.png"
+    ]
   },
 
   {
     title: "Culture",
     cat: "illustration",
     text: "",
-    images: ["images/culture/1.png"]
+    images: ["images/culture/1.png",
+        "images/culture/2.png",
+        "images/culture/3.png",
+        "images/culture/4.png",
+    ]
   },
 
   {
@@ -120,7 +100,11 @@ const COLLECTIONS = [
     cat: "editorial",
     tall: true,
     text: "The Fear of Missing Out.",
-    images: ["images/Fomo/1.jpg"]
+    images: ["images/Fomo/1.jpg",
+        "images/Fomo/2.jpg",
+        "images/Fomo/3.jpg",
+        "images/Fomo/4.jpg",
+    ]
   },
 
   {
@@ -129,6 +113,11 @@ const COLLECTIONS = [
     text: "",
     images: [
       "images/art/1.png",
+      "images/art/11.png",
+      "images/art/111.png",
+      "images/art/1111.png",
+      "images/art/11111.png",
+      "images/art/111111.png",
       "images/art/1111111.png"
     ]
   }

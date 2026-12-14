@@ -121,7 +121,7 @@ body::before {
        Slight horizontal and vertical offset in electric pink. */
     text-shadow:
     var(--dx) var(--dy) 0 var(--pink),
-    calc(var(--dx)*-1) calc(var(--dy)*-1) 0 #00e5ff;
+    calc(var(--dx)*-1) calc(var(--dy)*-1) 0 #30d289;
 }
 
 /* Short introductory text beneath the main heading. */
