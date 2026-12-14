@@ -26,15 +26,16 @@
     </div>
 
     <!-- Save each piece in a "work" folder using these names (webp or jpg) -->
-    <div class="wall">
-      <figure class="piece" data-c="posters"><div class="slot tall" ><img src="images/Begin/1.jpg"><span>This is Lunique Studios</span></div></figure>
-      <figure class="piece" data-c="editorial"><div class="slot"><img src="images/2.png" alt="We are unique poster" loading="lazy" onerror="this.remove()"><span>We are unique</span></div></figure>
-      <figure class="piece" data-c="posters"><div class="slot tall" ><img src="images/rollyme/1.png" alt="Pink portrait poster" loading="lazy" onerror="this.remove()"><span>Pink portrait</span></div></figure>
-      <figure class="piece" data-c="illustration"><div class="slot" ><img src="images/culture/1.png" alt="Red shoes and apple illustration" loading="lazy" onerror="this.remove()"><span>Red shoes</span></div></figure>
-      <figure class="piece" data-c="editorial"><div class="slot tall" ><img src="images/Fomo/1.jpg" alt="The Culture Issue magazine cover" loading="lazy" onerror="this.remove()"><span>The Culture Issue</span></div></figure>
-      <figure class="piece" data-c="photo"><div class="slot"><img src="images/art/1.png" alt="The Fear of Missing Out photo series" loading="lazy" onerror="this.remove()"><span>The Fear of Missing Out</span></div></figure>
-      <figure class="piece" data-c="illustration"><div class="slot" ><img src="images/art/1111111.png" alt="Boombox illustration" loading="lazy" onerror="this.remove()"><span>Boombox</span></div></figure>
-    </div>
+    <div class="wall" id="wall"></div>
+
+    <dialog id="viewer" aria-label="Collection">
+      <div class="dlg">
+        <button class="close" id="close">Close</button>
+        <h3 id="vt"></h3>
+        <p id="vd"></p>
+        <div class="frames" id="frames"></div>
+      </div>
+    </dialog>
 
     <section class="about">
       <h2>About</h2>

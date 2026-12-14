@@ -498,3 +498,38 @@ button:focus-visible {
 
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+
+
+
+
+/* collection viewer */
+dialog {
+    border: 0;
+    width: min(900px, 100%);
+    height: 100%;
+    max-height: 100vh;
+    margin: auto;
+    padding: 0;
+    background: #1d0a4a;
+    color: var(--paper);
+}
+dialog::backdrop { background: rgba(10, 3, 30, .9); }
+.dlg { padding: 1.25rem 1.25rem 3rem; }
+.dlg h3 { font-size: 2rem; line-height: 1.1; }
+.dlg p { max-width: 55ch; margin: .5rem 0 1.5rem; }
+.close {
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 1;
+    background: var(--acid);
+    color: #10052a;
+    font-weight: 700;
+    border: 0;
+    padding: .5rem 1rem;
+}
+.frames { display: grid; gap: 1rem; }
+.frames img { width: 100%; display: block; }
+.slot { cursor: pointer; }
+::view-transition-group(col) { animation-duration: .5s; }
