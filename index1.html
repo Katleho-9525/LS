@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunique Studios | Independent creative house</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="wordmark">Lunique Studios</h1>
+    <p class="tag">An independent creative house from South Africa. Est. 2026.</p>
+    <a class="btn" href="#contact">Start a project</a>
+  </header>
+
+  <main>
+    <h2>The work</h2>
+    <div class="filters">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="posters" aria-pressed="false">Posters</button>
+      <button data-f="editorial" aria-pressed="false">Editorial</button>
+      <button data-f="photo" aria-pressed="false">Photography</button>
+      <button data-f="illustration" aria-pressed="false">Illustration</button>
+      <button data-f="fashion" aria-pressed="false">Fashion and styling</button>
+    </div>
+
+    <!-- Save each piece in a "work" folder using these names (webp or jpg) -->
+    <div class="wall">
+      <figure class="piece" data-c="posters"><div class="slot tall" style="background:#6a1bd1"><img src="work/this-is-lunique.webp" alt="This is Lunique Studios poster" onerror="this.remove()"><span>This is Lunique Studios</span></div></figure>
+      <figure class="piece" data-c="editorial"><div class="slot" style="background:#e8d44d"><img src="work/we-are-unique.webp" alt="We are unique poster" loading="lazy" onerror="this.remove()"><span>We are unique</span></div></figure>
+      <figure class="piece" data-c="posters"><div class="slot tall" style="background:#ff1fd1"><img src="work/pink-portrait.webp" alt="Pink portrait poster" loading="lazy" onerror="this.remove()"><span>Pink portrait</span></div></figure>
+      <figure class="piece" data-c="illustration"><div class="slot" style="background:#6a9bff"><img src="work/red-shoes.webp" alt="Red shoes and apple illustration" loading="lazy" onerror="this.remove()"><span>Red shoes</span></div></figure>
+      <figure class="piece" data-c="editorial"><div class="slot tall" style="background:#a50e14"><img src="work/culture-issue.webp" alt="The Culture Issue magazine cover" loading="lazy" onerror="this.remove()"><span>The Culture Issue</span></div></figure>
+      <figure class="piece" data-c="photo"><div class="slot" style="background:#3a8f94"><img src="work/fomo.webp" alt="The Fear of Missing Out photo series" loading="lazy" onerror="this.remove()"><span>The Fear of Missing Out</span></div></figure>
+      <figure class="piece" data-c="fashion"><div class="slot tall" style="background:#a0482e"><img src="work/brick-wall.webp" alt="Styled shoot on a brick wall" loading="lazy" onerror="this.remove()"><span>Brick wall</span></div></figure>
+      <figure class="piece" data-c="fashion"><div class="slot" style="background:#9a9a9a"><img src="work/black-and-white.webp" alt="Black and white street shoot" loading="lazy" onerror="this.remove()"><span>Black and white</span></div></figure>
+      <figure class="piece" data-c="illustration"><div class="slot" style="background:#f4b97a"><img src="work/boombox.webp" alt="Boombox illustration" loading="lazy" onerror="this.remove()"><span>Boombox</span></div></figure>
+    </div>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>Lunique Studios is the creative house of Lunga Buthelezi: digital artist, photographer, creative director, fashion designer and stylist. Posters, editorial shoots, styling and illustration, all under one roof.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Enquiries and collaborations</h2>
+    <p>DM <a href="https://www.instagram.com/lunique_studio_s/">@lunique_studio_s</a> or <a href="https://www.instagram.com/lunique_is_unique/">@lunique_is_unique</a> on Instagram, or send an email.</p>
+    <a class="btn" id="mail" href="#">Email the studio</a>
+  </footer>
+</div>
+
+<script>
+// Studio email: fill in once confirmed with the owner
+const EMAIL = "";
+document.getElementById("mail").href = EMAIL ? "mailto:" + EMAIL : "https://www.instagram.com/lunique_studio_s/";
+
+const buttons = document.querySelectorAll("[data-f]");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".piece").forEach(p =>
+    p.hidden = b.dataset.f !== "all" && p.dataset.c !== b.dataset.f);
+});
+</script>
+</body>
+</html>

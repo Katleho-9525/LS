@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunique Studios | Independent creative house</title>
+<link rel="stylesheet" href="styling.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="logo">
+    <h1 class="wordmark">Lunique Studios</h1>
+    <p class="tag">An independent creative house from South Africa. Est. 2026.</p>
+    <a class="btn" href="#contact">Start a project</a>
+  </header>
+
+  <main>
+    <h2>The work</h2>
+    <div class="filters">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="posters" aria-pressed="false">Posters</button>
+      <button data-f="editorial" aria-pressed="false">Editorial</button>
+      <button data-f="photo" aria-pressed="false">Photography</button>
+      <button data-f="illustration" aria-pressed="false">Illustration</button>
+    </div>
+
+    <!-- Save each piece in a "work" folder using these names (webp or jpg) -->
+    <div class="wall">
+      <figure class="piece" data-c="posters"><div class="slot tall" ><img src="images/Begin/1.jpg"><span>This is Lunique Studios</span></div></figure>
+      <figure class="piece" data-c="editorial"><div class="slot"><img src="images/2.png" alt="We are unique poster" loading="lazy" onerror="this.remove()"><span>We are unique</span></div></figure>
+      <figure class="piece" data-c="posters"><div class="slot tall" ><img src="images/rollyme/1.png" alt="Pink portrait poster" loading="lazy" onerror="this.remove()"><span>Pink portrait</span></div></figure>
+      <figure class="piece" data-c="illustration"><div class="slot" ><img src="images/culture/1.png" alt="Red shoes and apple illustration" loading="lazy" onerror="this.remove()"><span>Red shoes</span></div></figure>
+      <figure class="piece" data-c="editorial"><div class="slot tall" ><img src="images/Fomo/1.jpg" alt="The Culture Issue magazine cover" loading="lazy" onerror="this.remove()"><span>The Culture Issue</span></div></figure>
+      <figure class="piece" data-c="photo"><div class="slot"><img src="images/art/1.png" alt="The Fear of Missing Out photo series" loading="lazy" onerror="this.remove()"><span>The Fear of Missing Out</span></div></figure>
+      <figure class="piece" data-c="illustration"><div class="slot" ><img src="images/art/1111111.png" alt="Boombox illustration" loading="lazy" onerror="this.remove()"><span>Boombox</span></div></figure>
+    </div>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>Lunique Studios is a multidisciplinary studio working across posters, editorial, photography and illustration. Tell us what you’re making and we’ll make it look like nobody else’s.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Enquiries and collaborations</h2>
+    <p>DM us on <a href="https://www.instagram.com/lunique_studio_s/">Instagram</a> or send an email.</p>
+    <a class="btn" id="mail" href="#">Email the studio</a>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

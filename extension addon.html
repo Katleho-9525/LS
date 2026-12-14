@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunique Studios | Independent creative house</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d0a4a;--acid:#39ff3a;--pink:#ff1fd1;--sun:#f4b97a;--paper:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--paper);font:1.05rem/1.6 Archivo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 1.25rem}
+.hero{padding:5rem 0 3rem}
+.wordmark{--dx:.04em;--dy:.04em;font-family:"Rubik Glitch",Impact,sans-serif;font-weight:400;font-size:clamp(3.2rem,13vw,9rem);line-height:.9;color:var(--acid);text-shadow:var(--dx) var(--dy) 0 var(--pink),calc(var(--dx)*-1) calc(var(--dy)*-1) 0 #00e5ff}
+.tag{margin-top:1.5rem;font-size:1.25rem;max-width:34ch}
+.btn{display:inline-block;margin-top:1.5rem;background:var(--acid);color:#10052a;font-weight:700;padding:.8rem 1.4rem;text-decoration:none}
+h2{font-size:1.8rem;margin:3rem 0 1rem}
+a{color:var(--acid)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* collections grid */
+.collections{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+.col{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:4/5;overflow:hidden}
+.col:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.col .cover,.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.col .label{position:absolute;left:0;right:0;bottom:0;padding:3rem 1rem 1rem;background:linear-gradient(transparent,rgba(10,3,30,.85))}
+.col b{display:block;font-size:1.4rem;line-height:1.15}
+.col small{color:var(--sun)}
+.col img{transition:transform .3s}
+.col:hover img{transform:scale(1.04)}
+
+/* collection viewer */
+dialog{border:0;width:min(900px,100%);max-height:100vh;height:100%;margin:auto;padding:0;background:var(--night);color:var(--paper)}
+dialog::backdrop{background:rgba(10,3,30,.9)}
+.dlg{padding:1.25rem 1.25rem 3rem}
+.dlg h3{font-size:2rem;line-height:1.1}
+.dlg p{max-width:55ch;margin:.5rem 0 1.5rem}
+.close{all:unset;cursor:pointer;position:sticky;top:0;float:right;background:var(--acid);color:#10052a;font-weight:700;padding:.5rem 1rem;z-index:1}
+.close:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.frames{display:grid;gap:1rem}
+.frames img{width:100%;display:block}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;color:#10052a;font-weight:700;padding:1rem}
+::view-transition-group(col){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+
+/* poster maker */
+.maker{background:#10052a;padding:1.5rem;margin-top:3rem;display:grid;gap:1.5rem;grid-template-columns:1fr;align-items:start}
+@media(min-width:760px){.maker{grid-template-columns:1fr 340px}}
+.maker h2{margin:0 0 .5rem}
+.maker form{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.maker input{font:inherit;padding:.7rem 1rem;border:2px solid var(--acid);background:transparent;color:var(--paper);flex:1 1 180px;min-width:0}
+.maker button{font:inherit;font-weight:700;cursor:pointer;background:var(--acid);color:#10052a;border:0;padding:.7rem 1.2rem}
+.maker button.alt{background:var(--pink);color:var(--paper)}
+.maker button:focus-visible,.maker input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#poster{width:100%;height:auto;display:block;background:#222}
+footer{padding:3rem 0 4rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="wordmark">Lunique Studios</h1>
+    <p class="tag">An independent creative house from South Africa. Est. 2026.</p>
+    <a class="btn" href="#contact">Start a project</a>
+  </header>
+
+  <main>
+    <h2>Collections</h2>
+    <div class="collections" id="collections"></div>
+
+    <section class="maker" aria-labelledby="mk">
+      <div>
+        <h2 id="mk">Get your Lunique poster</h2>
+        <p>Everyone is unique. Type your name and the studio casts you as the star of your own poster.</p>
+        <form id="mf">
+          <input id="nm" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off">
+          <button type="submit">Make it</button>
+          <button type="button" class="alt" id="remix">Remix</button>
+          <button type="button" id="dl">Download</button>
+        </form>
+        <p style="margin-top:.8rem;font-size:.95rem">Post it and tag <a href="https://www.instagram.com/lunique_studio_s/">@lunique_studio_s</a>.</p>
+      </div>
+      <canvas id="poster" width="1080" height="1350" role="img" aria-label="Your personalised Lunique Studios poster"></canvas>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <p style="max-width:60ch;font-size:1.15rem">Lunique Studios is the creative house of Lunga Buthelezi: digital artist, photographer, creative director, fashion designer and stylist. Every project is a collection, not a single image.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Enquiries and collaborations</h2>
+    <p>DM <a href="https://www.instagram.com/lunique_studio_s/">@lunique_studio_s</a> or <a href="https://www.instagram.com/lunique_is_unique/">@lunique_is_unique</a> on Instagram, or send an email.</p>
+    <a class="btn" id="mail" href="#">Email the studio</a>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Collection">
+  <div class="dlg">
+    <button class="close" id="close">Close</button>
+    <h3 id="vt"></h3>
+    <p id="vd"></p>
+    <div class="frames" id="frames"></div>
+  </div>
+</dialog>
+
+<script>
+// Studio email: fill in once confirmed with the owner
+const EMAIL = "";
+document.getElementById("mail").href = EMAIL ? "mailto:" + EMAIL : "https://www.instagram.com/lunique_studio_s/";
+
+/* hero glitch follows the pointer */
+const wm = document.querySelector(".wordmark");
+addEventListener("pointermove", e => {
+  wm.style.setProperty("--dx", ((e.clientX / innerWidth - .5) * .4) + "em");
+  wm.style.setProperty("--dy", ((e.clientY / innerHeight - .5) * .4) + "em");
+});
+
+/* ONE entry per collection. Save its images as work/<slug>/1.webp, 2.webp ...
+   "count" is how many images it has. The first image is the cover. */
+const COLLECTIONS = [
+  {slug:"culture-issue", title:"The Culture Issue", tag:"Editorial · November 2026", color:"#a50e14", count:4,
+   text:"A magazine cover and editorial series."},
+  {slug:"fomo", title:"The Fear of Missing Out", tag:"Photography", color:"#3a8f94", count:4,
+   text:"Experiencing while forgetting to enjoy your own life."},
+  {slug:"we-are-unique", title:"We Are Unique", tag:"Campaign", color:"#e8d44d", count:3,
+   text:"Studio presents: We Are Unique."},
+  {slug:"this-is-lunique", title:"This Is Lunique Studios", tag:"Posters", color:"#6a1bd1", count:3,
+   text:"The studio’s neon poster series."},
+  {slug:"street-styling", title:"Street and Styling", tag:"Fashion", color:"#a0482e", count:4,
+   text:"Styled shoots on location."},
+  {slug:"illustrations", title:"Digital Illustrations", tag:"Illustration", color:"#f4b97a", count:4,
+   text:"Characters, shoes and boomboxes."}
+];
+
+const grid = document.getElementById("collections");
+const viewer = document.getElementById("viewer");
+
+function img(c, n){
+  const i = new Image();
+  i.src = `work/${c.slug}/${n}.webp`;
+  i.alt = `${c.title}, image ${n}`;
+  if (n > 1) i.loading = "lazy";
+  i.onerror = () => {
+    const d = document.createElement("div");
+    d.className = "ph"; d.style.background = c.color;
+    d.textContent = `Add work/${c.slug}/${n}.webp`;
+    i.replaceWith(d);
+  };
+  return i;
+}
+
+COLLECTIONS.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "col";
+  b.innerHTML = `<div class="cover" style="background:${c.color}"></div>`;
+  b.append(img(c, 1));
+  const l = document.createElement("div");
+  l.className = "label";
+  l.innerHTML = `<small>${c.tag}</small><b>${c.title}</b>`;
+  b.append(l);
+  b.onclick = () => openC(c, b);
+  grid.append(b);
+});
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastBtn = null;
+
+function fill(c){
+  document.getElementById("vt").textContent = c.title;
+  document.getElementById("vd").textContent = c.text;
+  const f = document.getElementById("frames");
+  f.replaceChildren();
+  for (let n = 1; n <= c.count; n++) f.append(img(c, n));
+  viewer.showModal();
+  viewer.scrollTop = 0;
+}
+
+// the clicked cover and the open panel share a transition name, so the cover grows into the panel
+function openC(c, btn){
+  lastBtn = btn;
+  if (!document.startViewTransition || calm) { fill(c); return; }
+  btn.style.viewTransitionName = "col";
+  document.startViewTransition(() => {
+    btn.style.viewTransitionName = "";
+    viewer.style.viewTransitionName = "col";
+    fill(c);
+  });
+}
+
+function closeC(){
+  if (!document.startViewTransition || calm || !lastBtn) { viewer.close(); return; }
+  const t = document.startViewTransition(() => {
+    viewer.style.viewTransitionName = "";
+    viewer.close();
+    lastBtn.style.viewTransitionName = "col";
+  });
+  t.finished.finally(() => { lastBtn.style.viewTransitionName = ""; });
+}
+document.getElementById("close").onclick = closeC;
+viewer.addEventListener("click", e => { if (e.target === viewer) closeC(); });
+viewer.addEventListener("close", () => { viewer.style.viewTransitionName = ""; });
+
+/* poster maker */
+const PALETTES = [
+  {bg:"#6a1bd1", main:"#39ff3a", alt:"#ff1fd1", ink:"#ffffff"},
+  {bg:"#e8d44d", main:"#ff5a00", alt:"#10052a", ink:"#10052a"},
+  {bg:"#ff1fd1", main:"#10052a", alt:"#ffffff", ink:"#10052a"},
+  {bg:"#0b0b0f", main:"#e8141c", alt:"#f4b97a", ink:"#ffffff"}
+];
+const cv = document.getElementById("poster"), cx = cv.getContext("2d");
+let pal = 0;
+
+async function drawPoster(){
+  await document.fonts.load('100px "Rubik Glitch"');
+  const P = PALETTES[pal], W = 1080, H = 1350;
+  const name = (document.getElementById("nm").value.trim() || "You").toUpperCase();
+  cx.fillStyle = P.bg; cx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2500; i++){
+    cx.fillStyle = Math.random() > .5 ? "rgba(255,255,255,.12)" : "rgba(0,0,0,.14)";
+    cx.fillRect(Math.random()*W, Math.random()*H, 3, 3);
+  }
+  cx.textAlign = "center"; cx.textBaseline = "alphabetic";
+  cx.fillStyle = P.main;
+  cx.font = '110px "Rubik Glitch", Impact, sans-serif';
+  cx.fillText("LUNIQUE STUDIOS", W/2, 170);
+  cx.fillStyle = P.ink; cx.font = '700 42px Archivo, sans-serif';
+  cx.fillText("PRESENTS", W/2, 250);
+  let size = 340;
+  do { cx.font = `${size}px "Rubik Glitch", Impact, sans-serif`; size -= 10; }
+  while (cx.measureText(name).width > W - 120 && size > 60);
+  const y = H/2 + size/2;
+  [[-12,-8,P.alt],[12,8,"#00e5ff"],[0,0,P.main]].forEach(([dx,dy,c]) => {
+    cx.fillStyle = c; cx.fillText(name, W/2 + dx, y + dy);
+  });
+  cx.fillStyle = P.ink; cx.font = '700 46px Archivo, sans-serif';
+  cx.fillText("STARRING", W/2, y - size - 20);
+  cx.fillStyle = P.main; cx.font = '90px "Rubik Glitch", Impact, sans-serif';
+  cx.fillText("WE ARE UNIQUE", W/2, H - 170);
+  cx.fillStyle = P.ink; cx.font = '700 34px Archivo, sans-serif';
+  cx.fillText("EST. 2026  ·  @LUNIQUE_STUDIO_S", W/2, H - 90);
+}
+document.getElementById("mf").onsubmit = e => { e.preventDefault(); drawPoster(); };
+document.getElementById("remix").onclick = () => { pal = (pal + 1) % PALETTES.length; drawPoster(); };
+document.getElementById("dl").onclick = () => cv.toBlob(b => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = "my-lunique-poster.png";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+drawPoster();
+</script>
+</body>
+</html>

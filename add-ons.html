@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunique Studios | Independent creative house</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d0a4a;--acid:#39ff3a;--pink:#ff1fd1;--sun:#f4b97a;--paper:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--paper);font:1.05rem/1.6 Archivo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 1.25rem}
+.hero{padding:5rem 0 3rem}
+.wordmark{font-family:"Rubik Glitch",Impact,sans-serif;font-weight:400;font-size:clamp(3.2rem,13vw,9rem);line-height:.9;color:var(--acid);text-shadow:.04em .04em 0 var(--pink)}
+.tag{margin-top:1.5rem;font-size:1.25rem;max-width:34ch}
+.btn{display:inline-block;margin-top:1.5rem;background:var(--acid);color:#10052a;font-weight:700;padding:.8rem 1.4rem;text-decoration:none}
+h2{font-size:1.8rem;margin:3rem 0 1rem}
+a{color:var(--acid)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* collections grid */
+.collections{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+.col{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:4/5;overflow:hidden}
+.col:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.col .cover,.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.col .label{position:absolute;left:0;right:0;bottom:0;padding:3rem 1rem 1rem;background:linear-gradient(transparent,rgba(10,3,30,.85))}
+.col b{display:block;font-size:1.4rem;line-height:1.15}
+.col small{color:var(--sun)}
+.col:hover img{transform:scale(1.04)}
+.col img{transition:transform .3s}
+
+/* collection viewer */
+dialog{border:0;width:min(900px,100%);max-height:100vh;height:100%;margin:auto;padding:0;background:var(--night);color:var(--paper)}
+dialog::backdrop{background:rgba(10,3,30,.9)}
+.dlg{padding:1.25rem 1.25rem 3rem}
+.dlg h3{font-size:2rem;line-height:1.1}
+.dlg p{max-width:55ch;margin:.5rem 0 1.5rem}
+.close{all:unset;cursor:pointer;position:sticky;top:0;float:right;background:var(--acid);color:#10052a;font-weight:700;padding:.5rem 1rem;z-index:1}
+.close:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.frames{display:grid;gap:1rem}
+.frames img{width:100%;display:block}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;color:#10052a;font-weight:700;padding:1rem}
+
+/* hero reacts to the pointer */
+.wordmark{--dx:.04em;--dy:.04em;text-shadow:var(--dx) var(--dy) 0 var(--pink),calc(var(--dx)*-1) calc(var(--dy)*-1) 0 #00e5ff}
+
+/* poster maker */
+.maker{background:#10052a;padding:1.5rem;margin-top:3rem;display:grid;gap:1.5rem;grid-template-columns:1fr;align-items:start}
+@media(min-width:760px){.maker{grid-template-columns:1fr 340px}}
+.maker h2{margin:0 0 .5rem}
+.maker form{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.maker input{font:inherit;padding:.7rem 1rem;border:2px solid var(--acid);background:transparent;color:var(--paper);flex:1 1 180px;min-width:0}
+.maker button{font:inherit;font-weight:700;cursor:pointer;background:var(--acid);color:#10052a;border:0;padding:.7rem 1.2rem}
+.maker button.alt{background:var(--pink);color:var(--paper)}
+.maker button:focus-visible,.maker input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#poster{width:100%;height:auto;display:block;background:#222}
+footer{padding:3rem 0 4rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="wordmark">Lunique Studios</h1>
+    <p class="tag">An independent creative house from South Africa. Est. 2026.</p>  
+    <a class="btn" href="#contact">Start a project</a>
+  </header>
+
+  <main>
+    <h2>Collections</h2>
+    <div class="collections" id="collections"></div>
+
+    <section class="maker" aria-labelledby="mk">
+      <div>
+        <h2 id="mk">Get your Lunique poster</h2>
+        <p>Everyone is unique. Type your name and the studio casts you as the star of your own poster.</p>
+        <form id="mf">
+          <input id="nm" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off">
+          <button type="submit">Make it</button>
+          <button type="button" class="alt" id="remix">Remix</button>
+          <button type="button" id="dl">Download</button>
+        </form>
+        <p id="hint" style="margin-top:.8rem;font-size:.95rem">Post it and tag <a href="https://www.instagram.com/lunique_studio_s/">@lunique_studio_s</a>.</p>
+      </div>
+      <canvas id="poster" width="1080" height="1350" role="img" aria-label="Your personalised Lunique Studios poster"></canvas>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <p style="max-width:60ch;font-size:1.15rem">Lunique Studios is the creative house of Lunga Buthelezi: digital artist, photographer, creative director, fashion designer and stylist. Every project is a collection, not a single image.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Enquiries and collaborations</h2>
+    <p>DM <a href="https://www.instagram.com/lunique_studio_s/">@lunique_studio_s</a> or <a href="https://www.instagram.com/lunique_is_unique/">@lunique_is_unique</a> on Instagram, or send an email.</p>
+    <a class="btn" id="mail" href="#">Email the studio</a>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Collection">
+  <div class="dlg">
+    <button class="close" id="close">Close</button>
+    <h3 id="vt"></h3>
+    <p id="vd"></p>
+    <div class="frames" id="frames"></div>
+  </div>
+</dialog>
+
+<script>
+</script>
+</body>
+</html>

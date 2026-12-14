@@ -1,0 +1,500 @@
+/* =========================================================
+   1. ROOT VARIABLES — BRAND COLOUR PALETTE & BACKGROUND
+   ========================================================= */
+
+:root {
+    /* Background */
+    --night: #A77A55; /* Fallback colour if background image fails */
+    --bg-image: url("images/background.jpeg"); /* Main website background image */
+    
+    /* Primary brand colours */
+    --acid: #dff044;  /* Acid chartreuse: signature highlights and headings */
+    --pink: #E94F37;  /* Sport red: buttons, emphasis and interactive states */
+    --red: #B74B32;   /* Rust red: secondary accents */
+
+    /* Supporting colours */
+    --sun: #A88BFF;   /* Dusty violet: unusual accents and focus indicators */
+    --paper: #F0E4CA; /* Aged cream: primary text and light surfaces */
+}
+
+
+
+/* =========================================================
+   2. GLOBAL RESET
+
+   Apply border-box sizing to all elements.
+   Width and height now include padding and borders,
+   making element dimensions easier to calculate. 
+
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0; /* Remove default browser margins */
+}
+
+
+
+/* =========================================================
+   3. BODY — BASE PAGE STYLING
+   ========================================================= */
+
+body {
+    background: var(--night); /* Set the overall page background */
+    color: var(--paper);      /* Set the default text colour */
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(37, 40, 32, 0.1),
+            rgba(37, 40, 32, 0.9)
+            )
+            ,var(--bg-image); /* Apply the background image */
+            
+
+    /* Font settings:
+       1. Archivo is the preferred typeface.
+       2. system-ui is the fallback if Archivo fails.
+       1.05rem = slightly larger than the browser's base font size.
+       1.6 = line-height multiplier for comfortable readability. */
+    font: 1.05rem/1.6 Archivo, system-ui, sans-serif;
+}
+/* Blurred background layer */
+body::before {
+    content: "";
+    inset: -8px;
+    z-index: -1;
+
+    background-image: var(--bg-image);
+
+    filter: blur(6px);
+    transform: scale(1.02);
+}
+
+
+
+
+
+/* =========================================================
+   4. MAIN CONTENT WRAPPER
+   ========================================================= */
+
+.wrap {
+    max-width: 1100px;       /* Prevent content from becoming too wide */
+    margin: auto;            /* Centre the wrapper horizontally */
+    padding: 0 1.25rem;      /* Add horizontal spacing inside the wrapper */
+    text-shadow: .04em .04em 0 pink, -.04em -.04em 0 cyan;
+}
+
+
+
+
+
+/* =========================================================
+   5. LOGO SECTION
+   ========================================================= */
+
+/* Controls the spacing around the main introductory section. */
+.logo {
+    padding: 5rem 0 3rem; /* Top: 5rem, sides: 0, bottom: 3rem */
+    text-shadow: .04em .04em 0 pink, -.04em -.04em 0 cyan;
+}
+
+/* Main website title / brand name. */
+.wordmark {
+    --dx:.04em;
+    --dy:.04em;
+    font-family: "Rubik Glitch", Impact, sans-serif;
+    font-weight: 400; /* Normal font weight */
+
+    /* Responsive typography:
+       Minimum: 3.2rem
+       Preferred: 13vw (13% of viewport width)
+       Maximum: 9rem */
+    font-size: clamp(3.2rem, 13vw, 9rem);
+
+    line-height: .9; /* Tighten spacing between title lines */
+
+    color: var(--acid); /* Neon green brand colour */
+
+    /* Create a layered glitch-style shadow:
+       Slight horizontal and vertical offset in electric pink. */
+    text-shadow:
+    var(--dx) var(--dy) 0 var(--pink),
+    calc(var(--dx)*-1) calc(var(--dy)*-1) 0 #00e5ff;
+}
+
+/* Short introductory text beneath the main heading. */
+.tag {
+    margin-top: 1.5rem; /* Separate tagline from the heading */
+    font-size: 1.25rem;
+    max-width: 34ch; /* Limit text width to approximately 34 characters */
+}
+
+/* Main call-to-action link styled as a button. */
+.btn {
+    display: inline-block; /* Allow padding and margins on the link */
+    margin-top: 1.5rem;
+
+    background: var(--acid); /* Neon green button background */
+    color: #10052a;           /* Dark purple text for contrast */
+
+    font-weight: 700; /* Make button text bold */
+
+    padding: .8rem 1.4rem; /* Vertical and horizontal button spacing */
+
+    text-decoration: none; /* Remove the default link underline */
+}
+
+
+
+
+/* =========================================================
+   6. SECTION HEADINGS
+   ========================================================= */
+
+h2 {
+    font-size: 1.8rem;       /* Set secondary heading size */
+    margin: 3rem 0 1rem;    /* Add spacing above and below headings */
+}
+
+
+
+
+/* =========================================================
+   7. FILTER CONTROLS
+   ========================================================= */
+
+/* Container holding the category filter buttons. */
+.filters {
+    display: flex;       /* Arrange buttons horizontally */
+    flex-wrap: wrap;     /* Move buttons onto another line if necessary */
+    gap: .5rem;          /* Maintain consistent spacing between buttons */
+    margin-bottom: 1.5rem;
+}
+
+/* Default styling shared by all buttons. */
+button {
+    font: inherit; /* Inherit typography from the parent element */
+
+    color: var(--paper);
+    background: none; /* Transparent background by default */
+
+    border: 2px solid var(--paper); /* White button outline */
+
+    padding: .3rem 1rem;
+    cursor: pointer; /* Display pointer cursor when hovering */
+}
+
+/* Styling for the currently selected filter.
+   aria-pressed="true" indicates that the button is active. */
+button[aria-pressed="true"] {
+    background: var(--pink); /* Highlight selected filter in pink */
+    border-color: var(--pink);
+}
+
+
+
+
+
+
+
+/* =========================================================
+   8. PORTFOLIO / GALLERY WALL
+   ========================================================= */
+
+/* Responsive multi-column gallery layout. */
+.wall {
+    columns: 3 270px;
+    /* Create newspaper-style columns:
+       Target 3 columns, with a minimum column width of 270px.
+       The browser adjusts the layout based on available space. */
+
+    column-gap: 1rem; /* Horizontal spacing between columns */
+
+     /* Center the gallery wall within its container */
+}
+
+/* Individual gallery items. */
+.piece {
+    break-inside: avoid;
+    /* Prevent a gallery item from splitting across columns. */
+
+    margin: 0 0 3rem; /* Add spacing beneath each gallery item */
+
+    position: relative; /* Establish positioning context for child elements */
+
+    justify-content: center; /* Center gallery items horizontally within their column */
+}
+
+/* Hide gallery items excluded by the active filter. */
+.piece[hidden] {
+    display: none;
+}
+
+
+
+
+
+/* =========================================================
+   9. GALLERY IMAGE SLOTS
+   ========================================================= */
+
+/* Image container and its text label. */
+.slot {
+    display: block;
+
+    min-height: 260px; /* Set the minimum gallery item height */
+
+    position: relative;
+    /* Allow absolutely positioned images to stay inside this container. */
+
+    display: grid;
+    place-items: end start;
+    /* Position the label at the bottom-left corner. */
+
+    padding: 1rem;
+
+    color: #10052a; /* Dark text colour */
+    font-weight: 700; /* Bold gallery labels */
+}
+
+/* Gallery images fill their entire container. */
+.slot img {
+    position: absolute;
+
+    inset: 0; /* Set top, right, bottom and left offsets to zero */
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    /* Fill the image container without distorting the image.
+       Some image content may be cropped to maintain proportions. */
+}
+
+/* Label displayed over each gallery image. */
+.slot span {
+    position: relative;
+    /* Keep the label above the absolutely positioned image. */
+
+    background: var(--paper); /* White label background */
+
+    padding: .1rem .5rem;
+}
+
+/* Modifier class for taller gallery images. */
+.tall {
+    min-height: 400px;
+}
+
+
+
+
+
+
+/* =========================================================
+   10. ABOUT SECTION
+   ========================================================= */
+
+/* Styling for paragraphs inside the About section. */
+.about p {
+    max-width: 60ch;
+    /* Restrict paragraph width for better readability. */
+
+    font-size: 1.15rem;
+}
+
+
+
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+
+footer {
+    padding: 3rem 0 4rem;
+    /* Add vertical spacing around footer content. */
+}
+
+
+
+
+/* =========================================================
+   12. GLOBAL LINK STYLING
+   ========================================================= */
+
+a {
+    color: var(--acid); /* Use neon green for hyperlinks */
+}
+
+
+
+
+
+/* =========================================================
+   13. ACCESSIBILITY — KEYBOARD FOCUS INDICATORS
+   ========================================================= */
+
+/* Display a visible outline when users navigate links or buttons
+   using a keyboard (such as the Tab key). */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--sun); /* Warm orange focus indicator */
+    outline-offset: 3px; /* Separate outline from the element */
+}
+
+
+
+
+/* =========================================================
+   14. CUSTOM FONT DEFINITIONS — ARCHIVO
+   ========================================================= */
+
+/* Vietnamese character support for Archivo Regular. */
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 400;
+    font-stretch: 100%;
+    font-display: swap; /* Show fallback font while custom font loads */
+
+    src: url(https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2) format('woff2');
+
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Extended Latin character support for Archivo Regular. */
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 400;
+    font-stretch: 100%;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLyTOxK-vA.woff2) format('woff2');
+
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Standard Latin character support for Archivo Regular. */
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 400;
+    font-stretch: 100%;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2) format('woff2');
+
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Vietnamese character support for Archivo Bold. */
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 700;
+    font-stretch: 100%;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2) format('woff2');
+
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Extended Latin character support for Archivo Bold. */
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 700;
+    font-stretch: 100%;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2) format('woff2');
+
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Standard Latin character support for Archivo Bold. */
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 700;
+    font-stretch: 100%;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2) format('woff2');
+
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+
+
+
+
+
+/* =========================================================
+   15. CUSTOM FONT DEFINITIONS — RUBIK GLITCH
+   ========================================================= */
+
+/* Cyrillic Extended character support for Rubik Glitch. */
+@font-face {
+    font-family: 'Rubik Glitch';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/rubikglitch/v2/qkBSXv8b_srFRYQVYrDKh9ZfkiTGCNg.woff2) format('woff2');
+
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* Cyrillic character support for Rubik Glitch. */
+@font-face {
+    font-family: 'Rubik Glitch';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/rubikglitch/v2/qkBSXv8b_srFRYQVYrDKh9ZfmyTGCNg.woff2) format('woff2');
+
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116;
+}
+
+/* Hebrew character support for Rubik Glitch. */
+@font-face {
+    font-family: 'Rubik Glitch';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/rubikglitch/v2/qkBSXv8b_srFRYQVYrDKh9ZfnSTGCNg.woff2) format('woff2');
+
+    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+/* Extended Latin character support for Rubik Glitch. */
+@font-face {
+    font-family: 'Rubik Glitch';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/rubikglitch/v2/qkBSXv8b_srFRYQVYrDKh9ZfkSTGCNg.woff2) format('woff2');
+
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Standard Latin character support for Rubik Glitch. */
+@font-face {
+    font-family: 'Rubik Glitch';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+
+    src: url(https://fonts.gstatic.com/s/rubikglitch/v2/qkBSXv8b_srFRYQVYrDKh9ZfnyTG.woff2) format('woff2');
+
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
