@@ -1,0 +1,87 @@
+html { scroll-behavior: smooth; }
+
+.banner-with-image {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #000;
+}
+
+.banner-image {
+  position: absolute;
+  inset: 0;                /* stretch to all four edges */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* crop the picture to fit, never squash it */
+}
+
+/* the black fade: solid on the left, see-through on the right */
+.banner-with-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #000 20%, rgba(0,0,0,0.7) 45%, transparent 75%);
+}
+
+.top-menu-bar,
+.banner-text {
+  position: relative;
+  z-index: 1;              /* layer number: keeps these in front of the fade */
+  color: #fff;
+}
+
+.top-menu-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 6vw;
+  background: rgba(0,0,0,0.5);
+}
+
+.top-menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand-name,
+.top-menu-links a { color: #fff; text-decoration: none; }
+
+.banner-text {
+  margin: auto 0;          /* centres it up and down */
+  padding: 48px 6vw;
+  max-width: 640px;
+}
+
+.banner-text h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+
+.label-above-headline {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.intro-text { margin: 20px 0 28px; line-height: 1.6; }
+
+.header-button {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #ffc857;     /* gold: change this to your brand colour */
+  color: #101c2c;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.header-button-small { padding: 8px 16px; font-size: 0.9rem; }
+
+/* phones: dim the whole picture evenly so the text stays readable */
+@media (max-width: 700px) {
+  .banner-with-image::after { background: rgba(0,0,0,0.65); }
+}

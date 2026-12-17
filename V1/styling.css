@@ -166,6 +166,7 @@ body {
 
 .banner {
   padding: 4rem 0 3rem;
+  background-image: url("../Images/background/bg.png");
 }
 
 .eyebrow {
