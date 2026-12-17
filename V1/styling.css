@@ -164,7 +164,7 @@ body {
    HERO SECTION
 ========================================================= */
 
-.hero {
+.banner {
   padding: 4rem 0 3rem;
 }
 
@@ -445,7 +445,7 @@ html { scroll-behavior: smooth; }
 }
 
 .mast .top,
-.mast .hero {
+.mast .banner {
   position: relative;
   z-index: 1;               /* above the fade */
   color: #fff;
@@ -472,7 +472,7 @@ html { scroll-behavior: smooth; }
 .mast .brand,
 .mast nav a:not(.btn) { color: #fff; text-decoration: none; }
 
-.mast .hero {
+.mast .banner {
   margin: auto 0;           /* centres it vertically */
   padding: 48px 6vw;
   max-width: 640px;
