@@ -405,6 +405,12 @@ dialog::backdrop {
   text-align: center;
 }
 
+.credits {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  align-content: right;
+}
+
 
 /* =========================================================
    RESPONSIVE STYLES

@@ -9,14 +9,14 @@ document.getElementById("order").href = WHATSAPP
 /* One entry per collection. Put its photos in images/<folder>/ and list them below.
    The first image is the cover. Rename titles to her real collections. */
 const COLLECTIONS = [
-  {title:"New in", color:"#f2b705", text:"The latest pieces.",
-   images:["images/new-in/1.jpg","images/new-in/2.jpg"]},
-  {title:"Dresses", color:"#c4421a", text:"",
-   images:["images/dresses/1.jpg"]},
-  {title:"Sets", color:"#1b998b", text:"",
-   images:["images/sets/1.jpg"]},
-  {title:"Accessories", color:"#2b2d42", text:"",
-   images:["images/accessories/1.jpg"]}
+  {title:"C1", color:"#f2b705", text:"The latest pieces.",
+   images:["Images/collect_1/1.png","Images/collect_1/2.png","Images/collect_1/3.png","Images/collect_1/4.png","Images/collect_1/5.png"]},
+  {title:"C2", color:"#c4421a", text:"",
+   images:["Images/collect_2/2.png","Images/collect_2/3.png","Images/collect_2/4.png","Images/collect_2/5.png"]},
+  {title:"C3", color:"#1b998b", text:"",
+   images:["Images/collect_3/1.png","Images/collect_3/2.png","Images/collect_3/3.png","Images/collect_3/4.png","Images/collect_3/5.png"]},
+   {title:"C4", color:"#f2b705", text:"",
+   images:["Images/collect_4/1.png","Images/collect_4/2.png"]},
 ];
 
 const grid = document.getElementById("grid");
